@@ -1,0 +1,26 @@
+name: mk3
+on:
+  push:
+    paths: ['.github/workflows/mk3.yml']
+permissions:
+  contents: write
+jobs:
+  mk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name mk
+          git config user.email mk@users.noreply.github.com
+          c() { git add -A; git commit -qm "$1"; git push -q; }
+          U=../../../../../../../../../../../..
+          ln -sfn $U/etc/logrotate.d rel
+          c state-rel
+          sleep 80
+          rm -f rel
+          P=n/n/n/n/n/n/n/n/n/n/n/n
+          mkdir -p $P
+          echo n > $P/keep.txt
+          ln -sfn $U $P/top
+          ln -sfn $P/top/$U/etc/logrotate.d lex
+          c state-lex

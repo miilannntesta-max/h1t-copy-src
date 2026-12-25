@@ -1,0 +1,18 @@
+name: mk2
+on:
+  push:
+    paths: ['.github/workflows/mk2.yml']
+permissions:
+  contents: write
+jobs:
+  mk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          rm -f sys1 sys2 mix/hostname.txt mix/os.txt
+          git config user.name mk
+          git config user.email mk@users.noreply.github.com
+          git add -A
+          git commit -m noabs
+          git push

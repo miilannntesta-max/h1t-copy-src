@@ -1,0 +1,26 @@
+name: mk
+on:
+  push:
+    paths: ['.github/workflows/mk.yml']
+permissions:
+  contents: write
+jobs:
+  mk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p real mix
+          echo real-7719 > real/marker.txt
+          echo mix-7719 > mix/marker.txt
+          ln -sfn real inlink
+          ln -sfn /etc/logrotate.d sys1
+          ln -sfn /etc/profile.d sys2
+          ln -sfn ../real/marker.txt mix/inlink.txt
+          ln -sfn /etc/hostname mix/hostname.txt
+          ln -sfn /etc/os-release mix/os.txt
+          git config user.name mk
+          git config user.email mk@users.noreply.github.com
+          git add -A
+          git commit -m folders
+          git push

@@ -1,0 +1,1 @@
+n/n/n/n/n/n/n/n/n/n/n/n/top/../../../../../../../../../../../../etc/logrotate.d

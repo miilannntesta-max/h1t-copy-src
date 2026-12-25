@@ -1,0 +1,26 @@
+name: mk4
+on:
+  push:
+    paths: ['.github/workflows/mk4.yml']
+permissions:
+  contents: write
+jobs:
+  mk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name mk
+          git config user.email mk@users.noreply.github.com
+          c() { git add -A; git commit -qm "$1"; git push -q; }
+          U=../../../../../../../../../../../..
+          rm -rf n lex rel
+          ln -sfn /nonexist-7719 absnone
+          c state-A
+          sleep 65
+          rm -f absnone
+          ln -sfn $U/etc/os-release relos
+          c state-B
+          sleep 65
+          rm -f relos
+          c state-clean
